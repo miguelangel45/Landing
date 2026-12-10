@@ -32,6 +32,8 @@ type config struct {
 	GameDetectorIdleCategory string          `json:"game_detector_idle_category"`
 	ApiURLs                  twitchAPIConfig `json:"api_urls"`
 	Spotify                  spotifyConfig   `json:"spotify"`
+	KickClientID             string          `json:"kick_client_id"`
+	KickClientSecret         string          `json:"kick_client_secret"`
 }
 
 func main() {
@@ -79,6 +81,8 @@ func configFromEnv() config {
 			RewardID:     os.Getenv("SPOTIFY_REWARD_ID"),
 			Mode:         envOrDefault("SPOTIFY_MODE", "disabled"),
 		},
+		KickClientID:     os.Getenv("KICK_CLIENT_ID"),
+		KickClientSecret: os.Getenv("KICK_CLIENT_SECRET"),
 	}
 }
 
